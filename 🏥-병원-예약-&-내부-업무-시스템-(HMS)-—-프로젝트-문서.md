@@ -1,12 +1,24 @@
 > **프로젝트명:** hospital-reservation
 > **개발 기간:** 4주 (고정)
-> **팀 구성:** 책임개발자 1명 + 개발자 3명 + AI 보조
+> **팀 구성:** 책임개발자(김민구) 1명 + 개발자 3명(강태오, 조유지, 강상민) + AI 보조
 > **기술 스택:** Spring Boot + Mustache SSR + Redis + Claude LLM API
 > **GitHub:** [https://github.com/hospital-reservation-system-mng/docs](https://github.com/hospital-reservation-system-mng/docs)
 
 ---
 
 ## 📚 문서 목차
+
+### 0. 개발 스케줄
+
+| 문서 | 설명 | 링크 |
+|------|------|------|
+| 개발 일정 총괄표 | 전체 Gantt Chart, 마일스톤, 의존성 체인 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/00_%EC%8A%A4%EC%BC%80%EC%A4%84/%EA%B0%9C%EB%B0%9C_%EC%9D%BC%EC%A0%95_%EC%B4%9D%EA%B4%84%ED%91%9C.md) |
+| 책임개발자(김민구) 일정표 | 아키텍처, Security, LlmService, 배포 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/00_%EC%8A%A4%EC%BC%80%EC%A4%84/%EC%B1%85%EC%9E%84%EA%B0%9C%EB%B0%9C%EC%9E%90_%EC%9D%BC%EC%A0%95%ED%91%9C.md) |
+| 개발자A(강태오) 일정표 | 비회원 메인, 외부 예약, 증상 추천 UI | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/00_%EC%8A%A4%EC%BC%80%EC%A4%84/%EA%B0%9C%EB%B0%9C%EC%9E%90A_%EC%9D%BC%EC%A0%95%ED%91%9C.md) |
+| 개발자B(조유지) 일정표 | STAFF·DOCTOR·NURSE, 챗봇 UI | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/00_%EC%8A%A4%EC%BC%80%EC%A4%84/%EA%B0%9C%EB%B0%9C%EC%9E%90B_%EC%9D%BC%EC%A0%95%ED%91%9C.md) |
+| 개발자C(강상민) 일정표 | 관리자 CRUD, 물품·규칙 관리 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/00_%EC%8A%A4%EC%BC%80%EC%A4%84/%EA%B0%9C%EB%B0%9C%EC%9E%90C_%EC%9D%BC%EC%A0%95%ED%91%9C.md) |
+
+---
 
 ### 1. 프로젝트 계획서
 
@@ -31,7 +43,7 @@
 | ERD 문서 v1 | v1.0 | 초기 스키마 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/02_ERD_문서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_ERD_%EB%AC%B8%EC%84%9C_v1.md) |
 | ERD 문서 v2 | v2.0 | HOSPITAL_RULE·LLM_RECOMMENDATION 추가 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/02_ERD_문서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_ERD_%EB%AC%B8%EC%84%9C_v2.md) |
 | ERD 문서 v3 | v3.0 | CHATBOT_HISTORY, RESERVATION.source 추가 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/02_ERD_문서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_ERD_%EB%AC%B8%EC%84%9C_v3.md) |
-| **ERD 문서 v4** | **v4.0** | **스토리보드 정합 (권장)** | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/02_ERD_문서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_ERD_%EB%AC%B8%EC%84%9C_v4.md) |
+| **ERD 문서 v4** | **v4.0** | **스토리보드 정합, PATIENT.birth_date·gender (권장)** | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/02_ERD_문서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_ERD_%EB%AC%B8%EC%84%9C_v4.md) |
 
 ---
 
@@ -52,7 +64,7 @@
 | API 명세서 v2 | v2.0 | RPC 스타일 계층형 URL | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/04_API_명세서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_API_%EB%AA%85%EC%84%B8%EC%84%9C_v2.md) |
 | API 명세서 v3 | v3.0 | 단일 문서, 컨트롤러 반환 패턴 개정 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/04_API_명세서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_API_%EB%AA%85%EC%84%B8%EC%84%9C_v3.md) |
 | API 명세서 v4 | v4.0 | RESTful API 레이어, @Valid | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/04_API_명세서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_API_%EB%AA%85%EC%84%B8%EC%84%9C_v4.md) |
-| **API 명세서 v5** | **v5.0** | **스토리보드 정합, 총 75개 (권장)** | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/04_API_명세서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_API_%EB%AA%85%EC%84%B8%EC%84%9C_v5.md) |
+| **API 명세서 v5** | **v5.0** | **스토리보드 정합, 총 75개, 환자 생년월일·성별 (권장)** | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/04_API_명세서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_API_%EB%AA%85%EC%84%B8%EC%84%9C_v5.md) |
 
 ---
 
@@ -76,7 +88,7 @@
 | 전체 화면 목록 및 화면별 기능 정의서 v2 | v2.0 | 역할 분리·정보관리 추가 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/06_화면_기능_정의서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_%EC%A0%84%EC%B2%B4_%ED%99%94%EB%A9%B4_%EB%AA%A9%EB%A1%9D_%EB%B0%8F_%ED%99%94%EB%A9%B4%EB%B3%84_%EA%B8%B0%EB%8A%A5_%EC%A0%95%EC%9D%98%EC%84%9C_v2.md) |
 | 전체 화면 목록 및 화면별 기능 정의서 v3 | v3.0 | API spec v3.0 동기화, 33개+C1 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/06_화면_기능_정의서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_%EC%A0%84%EC%B2%B4_%ED%99%94%EB%A9%B4_%EB%AA%A9%EB%A1%9D_%EB%B0%8F_%ED%99%94%EB%A9%B4%EB%B3%84_%EA%B8%B0%EB%8A%A5_%EC%A0%95%EC%9D%98%EC%84%9C_v3.md) |
 | 전체 화면 목록 및 화면별 기능 정의서 v4 | v4.0 | 진료과 API 정합, ITEM 카테고리 통일 | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/06_화면_기능_정의서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_%EC%A0%84%EC%B2%B4_%ED%99%94%EB%A9%B4_%EB%AA%A9%EB%A1%9D_%EB%B0%8F_%ED%99%94%EB%A9%B4%EB%B3%84_%EA%B8%B0%EB%8A%A5_%EC%A0%95%EC%9D%98%EC%84%9C_v4.md) |
-| **전체 화면 목록 및 화면별 기능 정의서 v5** | **v5.0** | **스토리보드 정합, 37개+C1 (권장)** | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/06_화면_기능_정의서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_%EC%A0%84%EC%B2%B4_%ED%99%94%EB%A9%B4_%EB%AA%A9%EB%A1%9D_%EB%B0%8F_%ED%99%94%EB%A9%B4%EB%B3%84_%EA%B8%B0%EB%8A%A5_%EC%A0%95%EC%9D%98%EC%84%9C_v5.md) |
+| **전체 화면 목록 및 화면별 기능 정의서 v5** | **v5.0** | **스토리보드 정합, 37개+C1, 환자 생년월일·성별 (권장)** | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/06_화면_기능_정의서/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_%EC%A0%84%EC%B2%B4_%ED%99%94%EB%A9%B4_%EB%AA%A9%EB%A1%9D_%EB%B0%8F_%ED%99%94%EB%A9%B4%EB%B3%84_%EA%B8%B0%EB%8A%A5_%EC%A0%95%EC%9D%98%EC%84%9C_v5.md) |
 
 ---
 
@@ -92,7 +104,8 @@
 
 | 문서 | 버전 | 설명 | 링크 |
 |------|------|------|------|
-| 스토리보드 v1 | v1.0 | 화면 와이어프레임·UI 목업 (56슬라이드) | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/08_스토리보드/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%EB%93%9C.pptx) |
+| 스토리보드 v1 | v1.0 | 화면 와이어프레임·UI 목업 (56슬라이드) | [GitHub](https://github.com/hospital-reservation-system-mng/docs/blob/master/08_%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%EB%93%9C/%F0%9F%8F%A5_%EB%B3%91%EC%9B%90_%EC%98%88%EC%95%BD_%26_%EB%82%B4%EB%B6%80_%EC%97%85%EB%AC%B4_%EC%8B%9C%EC%8A%A4%ED%85%9C_%E2%80%94_%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%EB%93%9C.pptx) |
+| 스토리보드 v1 (Google Slides) | v1.0 | 온라인 뷰어 | [Google Slides](https://docs.google.com/presentation/d/1MVNUwXvFvgO2OfNMf9WczRdt-wmj2RSXx32qRBQ2edQ/edit?usp=sharing) |
 
 ---
 
@@ -169,6 +182,7 @@
 
 ```
 hms-doc/
+├── 00_스케줄/                   # 개발 일정 총괄표 + 개발자별 상세 일정표
 ├── 01_프로젝트_계획서/          # v1 ~ v4.3
 ├── 02_ERD_문서/                 # v1 ~ v4
 ├── 03_프로젝트_아키텍처_정의서/ # v1, v2
